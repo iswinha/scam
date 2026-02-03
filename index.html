@@ -22,7 +22,7 @@ body {
   overflow: hidden;
 }
 
-/* ===== ENVELOPE ===== */
+
 .envelope {
   position: relative;
   width: 320px;
@@ -78,7 +78,7 @@ body {
   opacity: 1;
 }
 
-/* ===== TEXTO ===== */
+
 .carta p {
   font-size: 22px;
   margin-bottom: 20px;
@@ -105,7 +105,7 @@ button {
   position: absolute;
 }
 
-/* ===== CONFETES ===== */
+
 canvas {
   position: fixed;
   top: 0;
@@ -120,7 +120,7 @@ canvas {
 
 <canvas id="confetti"></canvas>
 
-<!-- SOM -->
+
 <audio id="somEnvelope" src="https://assets.mixkit.co/sfx/preview/mixkit-paper-slide-1530.mp3"></audio>
 
 <div class="envelope" id="envelope">
@@ -140,13 +140,12 @@ const som = document.getElementById("somEnvelope");
 const btnNao = document.getElementById("nao");
 const btnSim = document.getElementById("sim");
 
-/* Abrir envelope */
+
 envelope.addEventListener("click", () => {
   envelope.classList.add("aberto");
   som.play();
 });
 
-/* Botão NÃO foge */
 btnNao.addEventListener("mouseover", () => {
   const maxX = window.innerWidth - btnNao.offsetWidth;
   const maxY = window.innerHeight - btnNao.offsetHeight;
@@ -155,7 +154,7 @@ btnNao.addEventListener("mouseover", () => {
   btnNao.style.top = Math.random() * maxY + "px";
 });
 
-/* CONFETES */
+
 const canvas = document.getElementById("confetti");
 const ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
@@ -189,7 +188,7 @@ function animarConfetes() {
   requestAnimationFrame(animarConfetes);
 }
 
-/* Clique no SIM */
+
 btnSim.addEventListener("click", () => {
   criarConfetes();
   animarConfetes();
@@ -211,3 +210,4 @@ btnSim.addEventListener("click", () => {
 
 </body>
 </html>
+
