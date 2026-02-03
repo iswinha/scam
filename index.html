@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta Especial 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/* ===== ENVELOPE ===== */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+}
+
+.base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffb3c6;
+  border-radius: 0 0 12px 12px;
+  z-index: 1;
+}
+
+.tampa {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 110px solid #ff8fab;
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+.carta {
+  position: absolute;
+  width: 280px;
+  height: 180px;
+  background: #fff;
+  top: 20px;
+  left: 20px;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: 2;
+}
+
+.envelope.aberto .tampa {
+  transform: rotateX(180deg);
+}
+
+.envelope.aberto .carta {
+  transform: translateY(-20px);
+  opacity: 1;
+}
+
+/* ===== TEXTO ===== */
+.carta p {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#sim {
+  background: #28a745;
+  color: white;
+}
+
+#nao {
+  background: #dc3545;
+  color: white;
+  position: absolute;
+}
+
+/* ===== CONFETES ===== */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- SOM -->
+<audio id="somEnvelope" src="https://assets.mixkit.co/sfx/preview/mixkit-paper-slide-1530.mp3"></audio>
+
+<div class="envelope" id="envelope">
+  <div class="tampa"></div>
+  <div class="base"></div>
+
+  <div class="carta">
+    <p>Lucas, eu já te disse hoje que tô com saudades sua? 💖</p>
+    <button id="sim">SIM 😍</button>
+    <button id="nao">NÃO 😢</button>
+  </div>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const som = document.getElementById("somEnvelope");
+const btnNao = document.getElementById("nao");
+const btnSim = document.getElementById("sim");
+
+/* Abrir envelope */
+envelope.addEventListener("click", () => {
+  envelope.classList.add("aberto");
+  som.play();
+});
+
+/* Botão NÃO foge */
+btnNao.addEventListener("mouseover", () => {
+  const maxX = window.innerWidth - btnNao.offsetWidth;
+  const maxY = window.innerHeight - btnNao.offsetHeight;
+
+  btnNao.style.left = Math.random() * maxX + "px";
+  btnNao.style.top = Math.random() * maxY + "px";
+});
+
+/* CONFETES */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetes = [];
+
+function criarConfetes() {
+  for (let i = 0; i < 180; i++) {
+    confetes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 20,
+      color: `hsl(${Math.random() * 360},100%,60%)`
+    });
+  }
+}
+
+function animarConfetes() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confetes.forEach((c, i) => {
+    ctx.beginPath();
+    ctx.fillStyle = c.color;
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+    c.y += Math.cos(c.d) + 3;
+    c.x += Math.sin(c.d);
+    if (c.y > canvas.height) confetes[i].y = -10;
+  });
+  requestAnimationFrame(animarConfetes);
+}
+
+/* Clique no SIM */
+btnSim.addEventListener("click", () => {
+  criarConfetes();
+  animarConfetes();
+
+  setTimeout(() => {
+    document.body.innerHTML = `
+      <h1 style="
+        color:#e63946;
+        font-size:42px;
+        text-align:center;
+        margin-top:40vh;
+      ">
+        💞 Amor, eu te amo muito 💞
+      </h1>
+    `;
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
