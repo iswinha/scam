@@ -2,268 +2,147 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Carta Especial 💌</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite Misterioso</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+
+body{
+    background:#0b0b0b;
+    color:white;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
 }
 
-body {
-  height: 100vh;
-  background: linear-gradient(135deg, #ffd6e8, #fff);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: "Segoe UI", sans-serif;
-  overflow: hidden;
+.container{
+    max-width:500px;
 }
 
-/* Envelope inicial */
-.envelope {
-  position: relative;
-  width: 320px;
-  height: 220px;
-  cursor: pointer;
+#envelope{
+    width:200px;
+    height:140px;
+    background:#8b0000;
+    position:relative;
+    margin:30px auto;
+    cursor:pointer;
+    border-radius:6px;
 }
 
-.base {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: #ffb3c6;
-  border-radius: 0 0 12px 12px;
-  z-index: 1;
+#envelope:before{
+    content:"";
+    position:absolute;
+    top:-70px;
+    left:0;
+    border-left:100px solid transparent;
+    border-right:100px solid transparent;
+    border-bottom:70px solid #a30000;
 }
 
-.tampa {
-  position: absolute;
-  width: 0;
-  height: 0;
-  border-left: 160px solid transparent;
-  border-right: 160px solid transparent;
-  border-bottom: 110px solid #ff8fab;
-  top: 0;
-  left: 0;
-  transform-origin: top;
-  transition: transform 1s ease;
-  z-index: 3;
+button{
+    margin:10px;
+    padding:12px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
 }
 
-.carta {
-  position: absolute;
-  width: 280px;
-  height: 180px;
-  background: #fff;
-  top: 20px;
-  left: 20px;
-  border-radius: 10px;
-  padding: 20px;
-  text-align: center;
-  transform: translateY(60px);
-  opacity: 0;
-  transition: all 1s ease;
-  z-index: 2;
+.sim{ background:#1f8b1f; color:white; }
+.nao{ background:#8b1f1f; color:white; }
+
+.filme{
+    background:#444;
+    color:white;
 }
 
-.envelope.aberto .tampa {
-  transform: rotateX(180deg);
+.hidden{
+    display:none;
 }
 
-.envelope.aberto .carta {
-  transform: translateY(-20px);
-  opacity: 1;
-}
-
-.carta p {
-  font-size: 22px;
-  margin-bottom: 20px;
-  color: #333;
-}
-
-button {
-  padding: 12px 26px;
-  font-size: 18px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 10px;
-}
-
-#sim {
-  background: #28a745;
-  color: white;
-}
-
-#nao {
-  background: #dc3545;
-  color: white;
-  position: absolute;
-}
-
-/* Botão pós H1 */
-.botao-carta {
-  margin-top: 20px;
-  padding: 14px 30px;
-  font-size: 20px;
-  border-radius: 10px;
-  background: #ff8fab;
-  color: white;
-  cursor: pointer;
-  transition: transform 0.3s, background 0.3s;
-}
-
-.botao-carta:hover {
-  transform: scale(1.05);
-  background: #ff6f91;
-}
-
-/* Carta final */
-.carta-final {
-  width: 320px;
-  background: white;
-  border-radius: 16px;
-  padding: 25px;
-  margin: 40px auto;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  animation: aparecer 1s ease forwards;
-}
-
-.carta-final p {
-  font-size: 20px;
-  color: #333;
-  text-align: center;
-  line-height: 1.4;
-}
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Confetes */
-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 10;
-}
 </style>
 </head>
 
 <body>
 
-<canvas id="confetti"></canvas>
+<div class="container">
 
-<audio id="somEnvelope" src="https://assets.mixkit.co/sfx/preview/mixkit-paper-slide-1530.mp3"></audio>
+<!-- PAGINA 1 -->
+<div id="pagina1">
+    <h2>Você recebeu uma mensagem misteriosa...</h2>
+    <p>Clique no envelope para abrir</p>
+    <div id="envelope" onclick="abrir()"></div>
+</div>
 
-<div class="envelope" id="envelope">
-  <div class="tampa"></div>
-  <div class="base"></div>
+<!-- PAGINA 2 -->
+<div id="pagina2" class="hidden">
 
-  <div class="carta">
-    <p>Lucas, eu já te disse hoje que tô com saudades sua? 💖</p>
-    <button id="sim">SIM 😍</button>
-    <button id="nao">NÃO 😢</button>
-  </div>
+<h1>Convite para a Noite de Terror – Sexta-feira 13 👻</h1>
+
+<p>
+Uma noite de filmes assustadores, pipoca amaldiçoada 🍿  
+e companhia suspeita...
+</p>
+
+<p><b>Você aceita sobreviver a essa noite comigo?</b></p>
+
+<button class="sim" onclick="sim()">SIM 😈</button>
+<button class="nao" onclick="nao()">NÃO 😱</button>
+
+<p id="resposta"></p>
+
+</div>
+
+<!-- PAGINA 3 -->
+<div id="pagina3" class="hidden">
+
+<h1>Escolha o filme da noite 🎬</h1>
+
+<p>Qual terror vamos assistir primeiro?</p>
+
+<button class="filme" onclick="filme('Hora do Pesadelo')">
+Hora do Pesadelo 😱
+</button>
+
+<button class="filme" onclick="filme('Sexta-feira 13')">
+Sexta-feira 13 🔪
+</button>
+
+<button class="filme" onclick="filme('Halloween')">
+Halloween 🎃
+</button>
+
+<p id="filmeEscolhido"></p>
+
+</div>
+
 </div>
 
 <script>
-const envelope = document.getElementById("envelope");
-const som = document.getElementById("somEnvelope");
-const btnNao = document.getElementById("nao");
-const btnSim = document.getElementById("sim");
 
-envelope.addEventListener("click", () => {
-  envelope.classList.add("aberto");
-  som.play();
-});
-
-btnNao.addEventListener("mouseover", () => {
-  const maxX = window.innerWidth - btnNao.offsetWidth;
-  const maxY = window.innerHeight - btnNao.offsetHeight;
-  btnNao.style.left = Math.random() * maxX + "px";
-  btnNao.style.top = Math.random() * maxY + "px";
-});
-
-/* Confetes */
-const canvas = document.getElementById("confetti");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-let confetes = [];
-
-function criarConfetes() {
-  confetes = [];
-  for (let i = 0; i < 180; i++) {
-    confetes.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
-      r: Math.random() * 6 + 4,
-      d: Math.random() * 20,
-      color: `hsl(${Math.random() * 360},100%,60%)`
-    });
-  }
+function abrir(){
+    document.getElementById("pagina1").style.display="none";
+    document.getElementById("pagina2").style.display="block";
 }
 
-function animarConfetes() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  confetes.forEach((c, i) => {
-    ctx.beginPath();
-    ctx.fillStyle = c.color;
-    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fill();
-    c.y += Math.cos(c.d) + 3;
-    c.x += Math.sin(c.d);
-    if (c.y > canvas.height) confetes[i].y = -10;
-  });
-  requestAnimationFrame(animarConfetes);
+function sim(){
+    document.getElementById("pagina2").style.display="none";
+    document.getElementById("pagina3").style.display="block";
 }
 
-/* Clique no SIM */
-btnSim.addEventListener("click", () => {
-  criarConfetes();
-  animarConfetes();
+function nao(){
+    document.getElementById("resposta").innerHTML =
+    "Resposta incorreta... você foi inscrito mesmo assim 😈";
+}
 
-  setTimeout(() => {
-    document.body.innerHTML = `
-      <div style="text-align:center; margin-top:30vh;">
-        <h1 style="color:#e63946; font-size:42px;">
-          💞 Amor, eu te amo muito 💞
-        </h1>
+function filme(nome){
+    document.getElementById("filmeEscolhido").innerHTML =
+    "Ótima escolha! Hoje vamos assistir: " + nome + " 👻";
+}
 
-        <button class="botao-carta" id="abrirCarta">
-          Clique aqui 💌
-        </button>
-
-        <div id="cartaFinal" style="display:none;">
-          <div class="carta-final">
-            <p>
-             Oii amor!! só queria te dizer que você é a pessoa mais incrível do mundo e eu te admiro
-             demais minha coisinha, espero que tenha dormido bem para podermos assistir o filme hoje 💞
-             saiba que você é meu mundo te amo demaiSS (esquisito rs)
-            </p>
-          </div>
-        </div>
-      </div>
-    `;
-
-    document.getElementById("abrirCarta").addEventListener("click", () => {
-      document.getElementById("cartaFinal").style.display = "block";
-    });
-  }, 1200);
-});
 </script>
 
 </body>
